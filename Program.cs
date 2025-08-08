@@ -285,7 +285,7 @@ namespace Game_1
 
             while (ejecutando)
             {
-                Console.Clear();
+                Console.Clear(); // Limpia la consola antes de mostrar el menú
                 Console.WriteLine("\n=== Menú del Juego ===");
                 Console.WriteLine("1. Crear jugador");
                 Console.WriteLine("2. Crear personaje");
@@ -308,6 +308,8 @@ namespace Game_1
                         Console.Write("Nombre del jugador: ");
                         string nombre = Console.ReadLine();
                         juego.AgregarJugador(codigo, nombre);
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "2":
@@ -319,6 +321,8 @@ namespace Game_1
                         if (!int.TryParse(vidaInput, out vida))
                         {
                             Console.WriteLine("Error: La vida debe ser un número.");
+                            Console.WriteLine("\nPresiona una tecla para continuar...");
+                            Console.ReadKey();
                             break;
                         }
                         Console.Write("Velocidad del personaje: ");
@@ -327,19 +331,27 @@ namespace Game_1
                         if (!float.TryParse(velocidadInput, out velocidad))
                         {
                             Console.WriteLine("Error: La velocidad debe ser un número.");
+                            Console.WriteLine("\nPresiona una tecla para continuar...");
+                            Console.ReadKey();
                             break;
                         }
                         Console.Write("Código del jugador dueño: ");
                         string codigoJugador = Console.ReadLine();
                         juego.AgregarPersonaje(nombrePersonaje, vida, velocidad, codigoJugador);
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "3":
                         juego.ListarJugadores();
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "4":
                         juego.ListarPersonajes();
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "5":
@@ -353,9 +365,13 @@ namespace Game_1
                         if (!float.TryParse(tiempoInput, out tiempo))
                         {
                             Console.WriteLine("Error: El tiempo debe ser un número.");
+                            Console.WriteLine("\nPresiona una tecla para continuar...");
+                            Console.ReadKey();
                             break;
                         }
                         juego.MoverPersonaje(moverPersonaje, direccion, tiempo);
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "6":
@@ -367,9 +383,13 @@ namespace Game_1
                         if (!int.TryParse(dañoInput, out daño))
                         {
                             Console.WriteLine("Error: El daño debe ser un número.");
+                            Console.WriteLine("\nPresiona una tecla para continuar...");
+                            Console.ReadKey();
                             break;
                         }
                         juego.DañarPersonaje(dañarPersonaje, daño);
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "7":
@@ -381,9 +401,13 @@ namespace Game_1
                         if (!int.TryParse(puntosInput, out puntos))
                         {
                             Console.WriteLine("Error: Los puntos deben ser un número.");
+                            Console.WriteLine("\nPresiona una tecla para continuar...");
+                            Console.ReadKey();
                             break;
                         }
                         juego.RecolectarPuntosPersonaje(puntosPersonaje, puntos);
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "8":
@@ -397,18 +421,26 @@ namespace Game_1
                         if (!int.TryParse(ataqueInput, out dañoAtaque))
                         {
                             Console.WriteLine("Error: El daño debe ser un número.");
+                            Console.WriteLine("\nPresiona una tecla para continuar...");
+                            Console.ReadKey();
                             break;
                         }
                         juego.AtacarPersonaje(atacante, objetivo, dañoAtaque);
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     case "9":
                         ejecutando = false;
                         Console.WriteLine("Saliendo del juego...");
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
 
                     default:
                         Console.WriteLine("Opción no válida. Intenta otra vez.");
+                        Console.WriteLine("\nPresiona una tecla para continuar...");
+                        Console.ReadKey();
                         break;
                 }
             }
