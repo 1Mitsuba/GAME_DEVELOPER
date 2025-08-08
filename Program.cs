@@ -320,7 +320,7 @@ namespace Game_1
                         int vida;
                         if (!int.TryParse(vidaInput, out vida))
                         {
-                            Console.WriteLine("Error: La vida debe ser un número.");
+                            Console.WriteLine("¡Oye, la vida tiene que ser un numero, no te pases!");
                             Console.WriteLine("\nPresiona una tecla para continuar...");
                             Console.ReadKey();
                             break;
